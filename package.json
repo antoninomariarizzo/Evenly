@@ -1,0 +1,63 @@
+{
+  "name": "evenly",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-community/netinfo": "^12.0.1",
+    "exceljs": "^4.4.0",
+    "expo": "~58.0.26",
+    "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.0",
+    "expo-document-picker": "~58.0.5",
+    "expo-file-system": "~58.0.14",
+    "expo-linking": "~58.0.0",
+    "expo-router": "~58.0.32",
+    "expo-sharing": "~58.0.23",
+    "expo-sqlite": "~58.0.18",
+    "expo-status-bar": "~58.0.5",
+    "firebase": "^13.4.0",
+    "jose": "^6.2.17",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-url-polyfill": "^3.0.0",
+    "react-native-web": "^0.21.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261118.1",
+    "@playwright/test": "^1.58.0",
+    "@types/react": "~19.3.0",
+    "eslint": "9",
+    "eslint-config-expo": "~58.0.4",
+    "miniflare": "4.20260317.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "vitest": "^4.0.0",
+    "wrangler": "4.75.0"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit && tsc -p worker/tsconfig.json",
+    "test": "vitest run",
+    "test:db": "vitest run tests/d1.test.ts",
+    "test:all": "vitest run",
+    "build:web": "expo export --platform web && node scripts/offline-shell.mjs",
+    "test:e2e": "playwright test",
+    "format": "prettier --write src shared worker tests scripts/*.mjs *.config.ts",
+    "lint": "expo lint",
+    "worker:dev": "wrangler dev",
+    "db:local": "wrangler d1 migrations apply evenly-dev --local",
+    "deploy:production": "node scripts/deploy.mjs production",
+    "deploy:development": "node scripts/deploy.mjs development"
+  },
+  "private": true,
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
+  }
+}

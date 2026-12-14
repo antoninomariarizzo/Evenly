@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "evenly-dev",
+  "account_id": "a2f258e4edcbe577dc5fc209620e6922",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-03-17",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "vars": {
+    "ENVIRONMENT": "development",
+    "FIREBASE_PROJECT_ID": "evenly-development-f8844",
+    "ALLOWED_ORIGINS": "http://localhost:8081,http://localhost:8787,https://evenly-dev.antoninomariarizzo.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "evenly-dev",
+      "database_id": "ee78261f-b316-404b-a8aa-39c1f6bef1a0",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  "env": {
+    "production": {
+      "name": "evenly-production",
+      "vars": {
+        "ENVIRONMENT": "production",
+        "FIREBASE_PROJECT_ID": "evenly-production-8f49a",
+        "ALLOWED_ORIGINS": "https://evenly-production.antoninomariarizzo.workers.dev"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "evenly-production",
+          "database_id": "54950320-d1e0-4e05-8436-338e65df8735",
+          "migrations_dir": "worker/migrations"
+        }
+      ]
+    }
+  }
+}
